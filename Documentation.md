@@ -5,11 +5,33 @@
 #define RIING_SUCCESS 0xfc 
 #define RIING_FAILURE 0xfe 
 ```
+***
+```c++
+enum riing::rgb::mode {
+    FLOW = 0,
+    SPECTRUM = 4,
+    RIPPLE = 8,
+    BLINK = 12,
+    PULSE = 16,
+    WAVE = 20,
+    BY_LED = 24,
+    FULL = 25
+};
+```
+***
+```c++
+enum riing::rgb::speed {
+    SLOW = 3,
+    NORMAL = 2,
+    FAST = 1,
+    EXTREME = 0
+};
+```
 
 ## Structs
 
 ```c++
-struct led_color { 
+struct riing::rgb::color { 
     uint8_t r; 
     uint8_t g; 
     uint8_t b; 
@@ -17,7 +39,7 @@ struct led_color {
 ```
 ***
 ```c++
-struct firmware_version {
+struct riing::firmware_version {
     uint8_t major;
     uint8_t minor;
     uint8_t patch;
@@ -25,7 +47,7 @@ struct firmware_version {
 ```
 ***
 ```c++
-struct fan_data { 
+struct riing::fan::fan_data { 
     uint8_t id; 
     uint8_t unknown_0; 
     uint8_t speed; 
@@ -43,27 +65,40 @@ struct fan_data {
 
 
 ## Functions
-#### `vector<hid_device*> get_controllers(); `
-Returns a vector of detected riing controllers.
+#### `vector<hid_device*> riing::get_controllers(); `
+Returns a vector of detected riing plus controllers.
 ***
 
-#### `uint8_t riing_init(hid_device* handle);`
-##### _Internal_ | _Unknown effect_
+#### `firmware_version riing::get_firmware_version(hid_device* controller);`
+Returns **firmware_version** struct.
+***
 
+#### `uint8_t riing::internal::riing_init(hid_device* controller);`
+##### _Internal_
+
+Check if the controller responds to reads and writes.
 Called for each controller in `get_controllers()`
 
 Returns status byte.
 ***
 
-#### `firmware_version get_firmware_version(hid_device* handle);`
-Returns **firmware_version** struct.
+#### `void riing::internal::write_bytes(hid_device* controller, vector<uint8_t> bytes);`
+##### _Internal_
+
+Write **bytes** to the controller.
 ***
 
-#### `fan_data get_fan_data(hid_device* handle, uint8_t fan); `
+#### `array<uint8_t, 64> riing::internal::read_bytes(hid_device* controller);`
+##### _Internal_
+
+Read 64 bytes from the controller.
+***
+
+#### `fan_data riing::fan::get_fan_data(hid_device* controller, uint8_t fan); `
 Returns **fan_data** struct.
 ***
 
-#### `uint8_t set_fan_speed(hid_device* handle, uint8_t fan, uint8_t speed);`
+#### `uint8_t riing::fan::set_fan_speed(hid_device* controller, uint8_t fan, uint8_t speed);`
 Sets fan speed. If speed is 0, stops fan from spinning.
 
 * **fan** -> range[1, 5]
@@ -72,7 +107,7 @@ Sets fan speed. If speed is 0, stops fan from spinning.
 Returns status byte.
 ***
 
-#### `uint8_t switch_pwm(hid_device* handle, uint8_t fan, uint8_t pwm);`
+#### `uint8_t riing::fan::set_fan_pwm(hid_device* controller, uint8_t fan, uint8_t pwm);`
 ##### Unknown effect.
 
 * **fan** -> range[1, 5]
@@ -81,48 +116,98 @@ Returns status byte.
 Returns status byte.
 ***
 
-#### `uint8_t set_rgb_off(hid_device* handle, uint8_t fan);`
+#### `uint8_t set_rgb_mode(hid_device* controller, uint8_t fan, uint8_t mode_byte, vector<color> led_colors = {});`
+Sets rgb mode.
+
+* **fan** -> range[1, 5]
+* **mode_byte** -> range[0, 25]
+* **led_colors** -> vector of **led_color** struct where each color corresponds to a led. Maximum of 12 colors.
+
+Returns status byte.
+***
+
+#### `uint8_t set_rgb_mode_flow(hid_device* controller, uint8_t fan, speed speed);`
+Sets rgb mode to *FLOW*.
+
+* **fan** -> range[1, 5]
+* **speed** -> *riing::rgb::speed* enum
+
+Returns status byte.
+***
+
+#### `uint8_t set_rgb_mode_spectrum(hid_device* controller, uint8_t fan, speed speed);`
+Sets rgb mode to *SPECTRUM*.
+
+* **fan** -> range[1, 5]
+* **speed** -> *riing::rgb::speed* enum
+
+Returns status byte.
+***
+
+#### `uint8_t set_rgb_mode_ripple(hid_device* controller, uint8_t fan, speed speed, color led_color);`
+Sets rgb mode to *RIPPLE*.
+
+* **fan** -> range[1, 5]
+* **speed** -> *riing::rgb::speed* enum
+* **led_color** -> Color of ripple effect.
+
+Returns status byte.
+***
+
+#### `uint8_t set_rgb_mode_blink(hid_device* controller, uint8_t fan, speed speed, vector<color> led_colors);`
+Sets rgb mode to *BLINK*.
+
+* **fan** -> range[1, 5]
+* **speed** -> *riing::rgb::speed* enum
+* **led_colors** -> vector of **led_color** struct where each color corresponds to a led. Maximum of 12 colors.
+
+Returns status byte.
+***
+
+#### `uint8_t set_rgb_mode_pulse(hid_device* controller, uint8_t fan, speed speed, vector<color> led_colors);`
+Sets rgb mode to *PULSE*.
+
+* **fan** -> range[1, 5]
+* **speed** -> *riing::rgb::speed* enum
+* **led_colors** -> vector of **led_color** struct where each color corresponds to a led. Maximum of 12 colors.
+
+Returns status byte.
+***
+
+#### `uint8_t set_rgb_mode_wave(hid_device* controller, uint8_t fan, speed speed, vector<color> led_colors);`
+Sets rgb mode to *WAVE*.
+
+* **fan** -> range[1, 5]
+* **speed** -> *riing::rgb::speed* enum
+* **led_colors** -> vector of **led_color** struct where each color corresponds to a led. Maximum of 12 colors.
+
+Returns status byte.
+***
+
+#### `uint8_t set_rgb_by_led(hid_device* controller, uint8_t fan, vector<color> led_colors);`
+Sets individual fan led colors.
+
+* **fan** -> range[1, 5]
+* **speed** -> *riing::rgb::speed* enum
+* **led_colors** -> vector of **led_color** struct where each color corresponds to a led. Maximum of 12 colors.
+
+Returns status byte.
+***
+
+#### `uint8_t set_rgb_full(hid_device* controller, uint8_t fan, color led_color);`
+Sets fan leds to single color.
+
+* **fan** -> range[1, 5]
+* **speed** -> *riing::rgb::speed* enum
+* **color** -> desired color
+
+Returns status byte.
+***
+
+#### `uint8_t set_rgb_off(hid_device* controller, uint8_t fan);`
 Sets all leds to off.
 
 * **fan** -> range[1, 5]
 
 Returns status byte.
 ***
-
-#### `uint8_t set_rgb_mode_flow(hid_device* handle, uint8_t fan, uint8_t flow_speed);`
-Sets flow/rainbow mode on fan.
-
-* **fan** -> range[1, 5]
-* **flow_speed** -> range[0, 3]
-
-Returns status byte.
-***
-
-#### `uint8_t set_rgb_by_led(hid_device* handle, uint8_t fan, vector<led_color> led_colors);`
-Sets individual fan led colors.
-
-* **fan** -> range[1, 5]
-* **led_colors** -> vector of **led_color** struct where each color corresponds to a led. Maximum of 12 colors.
-
-Returns status byte.
-***
-
-#### `uint8_t set_rgb_full(hid_device* handle, uint8_t fan, led_color color);`
-Sets fan leds to single color.
-
-* **fan** -> range[1, 5]
-* **color** -> desired color
-
-Returns status byte.
-***
-
-#### `void write_bytes(hid_device* handle, vector<uint8_t> bytes);`
-##### _Internal_
-
-Write **bytes** to the controller.
-***
-
-#### `array<uint8_t, 64> read_bytes(hid_device* handle);`
-##### _Internal_
-
-Read 64 bytes from the controller.
