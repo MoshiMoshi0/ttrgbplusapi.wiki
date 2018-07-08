@@ -15,8 +15,8 @@ Returns -> [major, minor, patch]
 ### Set Fan Speed:
 Bytes -> [0x32, 0x51, fan, 0x01, speed]
 
-* fan -> [0, 5]
-* speed -> [0, 100]
+* fan -> range[1, 5]
+* speed -> range[0, 100]
 
 Returns -> [0xfc] (Success) | [0xfe] (Failure)
 
@@ -24,7 +24,7 @@ Returns -> [0xfc] (Success) | [0xfe] (Failure)
 
 ### Get Fan Data:
 Bytes -> [0x33, 0x51, fan]
-* fan -> [0, 5]
+* fan -> range[1, 5]
 
 Returns -> [id, unknown, speed, rpm_l, rpm_h, unknown, unknown]
 * rpm -> (rpm_h << 8) | rpm_l
@@ -33,7 +33,7 @@ Returns -> [id, unknown, speed, rpm_l, rpm_h, unknown, unknown]
 
 ### Set Fan Pwm:
 Bytes -> [0x32, 0x51, fan, 0x02, pwm_h, pwm_l]
-* pwm -> [400, 1500]
+* pwm -> range[400, 1500]
 
 Returns -> [0xfc] (Success) | [0xfe] (Failure)
 
@@ -41,7 +41,7 @@ Returns -> [0xfc] (Success) | [0xfe] (Failure)
 
 ### Set Rgb Mode:
 Bytes -> [0x32, 0x52, fan, mode, <g, r, b ...>]
-* fan -> [0, 5]
+* fan -> range[1, 5]
 * mode ->
      ```
      speed:
