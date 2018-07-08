@@ -76,7 +76,7 @@ Returns **firmware_version** struct.
 #### `uint8_t riing::internal::riing_init(hid_device* controller);`
 ##### _Internal_
 
-Check if the controller responds to reads and writes.
+Initializes the controller.
 Called for each controller in `get_controllers()`
 
 Returns status byte.
