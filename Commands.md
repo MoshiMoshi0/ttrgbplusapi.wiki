@@ -8,7 +8,7 @@ Returns -> [0xfc] (Success) | [0xfe] (Failure)
 ### Get Firmware Version:
 Bytes -> [0x33, 0x50]
 
-Returns -> [major, minor, patch]
+Returns -> [major, minor, patch] | [0xfe] (Failure)
 
 ***
 
@@ -26,7 +26,7 @@ Returns -> [0xfc] (Success) | [0xfe] (Failure)
 Bytes -> [0x33, 0x51, fan]
 * fan -> range[1, 5]
 
-Returns -> [id, unknown, speed, rpm_l, rpm_h, unknown, unknown]
+Returns -> [id, unknown, speed, rpm_l, rpm_h, unknown, unknown] | [0xfe] (Failure)
 * rpm -> (rpm_h << 8) | rpm_l
 
 ***
