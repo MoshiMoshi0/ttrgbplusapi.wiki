@@ -1,14 +1,14 @@
 ### Initialize:
 Bytes -> [0xfe, 0x33]
 
-Returns -> [0xfc] (Success) | [0xfe] (Failure)
+Returns -> [0xfc] (Success)  |  [0xfe] (Failure)
  
 ***
 
 ### Get Firmware Version:
 Bytes -> [0x33, 0x50]
 
-Returns -> [major, minor, patch] | [0xfe] (Failure)
+Returns -> [major, minor, patch]  |  [0xfe] (Failure)
 
 ***
 
@@ -18,7 +18,7 @@ Bytes -> [0x32, 0x51, fan, 0x01, speed]
 * fan -> range[1, 5]
 * speed -> range[0, 100]
 
-Returns -> [0xfc] (Success) | [0xfe] (Failure)
+Returns -> [0xfc] (Success)  |  [0xfe] (Failure)
 
 ***
 
@@ -26,8 +26,7 @@ Returns -> [0xfc] (Success) | [0xfe] (Failure)
 Bytes -> [0x33, 0x51, fan]
 * fan -> range[1, 5]
 
-Returns -> [id, unknown, speed, rpm_l, rpm_h, unknown, unknown] | [0xfe] (Failure)
-* rpm -> (rpm_h << 8) | rpm_l
+Returns -> [id, unknown, speed, rpm_l, rpm_h]  |  [0xfe] (Failure)
 
 ***
 
@@ -35,7 +34,7 @@ Returns -> [id, unknown, speed, rpm_l, rpm_h, unknown, unknown] | [0xfe] (Failur
 Bytes -> [0x32, 0x51, fan, 0x02, pwm_h, pwm_l]
 * pwm -> range[400, 1500]
 
-Returns -> [0xfc] (Success) | [0xfe] (Failure)
+Returns -> [0xfc] (Success)  |  [0xfe] (Failure)
 
 ***
 
@@ -59,4 +58,4 @@ Bytes -> [0x32, 0x52, fan, mode, <g, r, b ...>]
 
      BY_LED =   0x18
      FULL =     0x19
-Returns -> [0xfc] (Success) | [0xfe] (Failure)
+Returns -> [0xfc] (Success)  |  [0xfe] (Failure)
