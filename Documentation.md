@@ -52,16 +52,12 @@ struct riing::fan::fan_data {
     uint8_t unknown_0; 
     uint8_t speed; 
     uint16_t rpm; 
-    uint8_t unknown_1; 
-    uint8_t unknown_2; 
 };
 ```
 * **id** -> fan id
 * **unknown_0** -> always 0xFF
 * **speed** -> range[0, 100]
 * **rpm** -> fan rpm
-* **unknown_1** -> always 0x00
-* **unknown_2** -> always 0x00
 
 
 ## Functions
