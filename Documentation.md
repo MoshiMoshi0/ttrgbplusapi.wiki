@@ -49,13 +49,13 @@ struct riing::firmware_version {
 ```c++
 struct riing::fan::fan_data { 
     uint8_t id; 
-    uint8_t unknown_0; 
+    uint8_t unknown; 
     uint8_t speed; 
     uint16_t rpm; 
 };
 ```
 * **id** -> fan id
-* **unknown_0** -> always 0xFF
+* **unknown** -> always 0xFF
 * **speed** -> range[0, 100]
 * **rpm** -> fan rpm
 
