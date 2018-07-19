@@ -39,7 +39,7 @@ Returns -> [0xfc] (Success)  |  [0xfe] (Failure)
 ***
 
 ### Set Rgb Mode:
-Bytes -> [0x32, 0x52, fan, mode, <color>]
+Bytes -> [0x32, 0x52, fan, mode, \<color\>]
 * fan -> range[1, 5]
 * mode ->
      ```
@@ -61,6 +61,7 @@ Bytes -> [0x32, 0x52, fan, mode, <color>]
 * color ->
      ```
      RIPPLE   = [g, r, b]
+
      BLINK    = [g, r, b] x12
      PULSE    = [g, r, b] x12
      WAVE     = [g, r, b] x12
