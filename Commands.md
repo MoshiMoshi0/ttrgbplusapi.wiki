@@ -61,10 +61,10 @@ Bytes -> [0x32, 0x52, fan, mode, \<color\>]
 * color ->
      ```
      RIPPLE   = [g, r, b]
+     FULL     = [g, r, b]
 
      BLINK    = [g, r, b] x12
      PULSE    = [g, r, b] x12
      WAVE     = [g, r, b] x12
      BY_LED   = [g, r, b] x12
-     FULL     = [g, r, b] x12
 Returns -> [0xfc] (Success)  |  [0xfe] (Failure)
