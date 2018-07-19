@@ -39,15 +39,15 @@ Returns -> [0xfc] (Success)  |  [0xfe] (Failure)
 ***
 
 ### Set Rgb Mode:
-Bytes -> [0x32, 0x52, fan, mode, <g, r, b ...>]
+Bytes -> [0x32, 0x52, fan, mode, <color>]
 * fan -> range[1, 5]
 * mode ->
      ```
      speed:
-     EXTREME = 0x00
-     FAST    = 0x01
-     NORMAL  = 0x02 
-     SLOW    = 0x03
+     EXTREME  = 0x00
+     FAST     = 0x01
+     NORMAL   = 0x02 
+     SLOW     = 0x03
 
      FLOW     = 0x00 + speed
      SPECTRUM = 0x04 + speed
@@ -56,6 +56,14 @@ Bytes -> [0x32, 0x52, fan, mode, <g, r, b ...>]
      PULSE    = 0x10 + speed
      WAVE     = 0x14 + speed
 
-     BY_LED =   0x18
-     FULL =     0x19
+     BY_LED   = 0x18
+     FULL     = 0x19
+* color ->
+     ```
+     RIPPLE   = [g, r, b]
+     BLINK    = [g, r, b] x12
+     PULSE    = [g, r, b] x12
+     WAVE     = [g, r, b] x12
+     BY_LED   = [g, r, b] x12
+     FULL     = [g, r, b] x12
 Returns -> [0xfc] (Success)  |  [0xfe] (Failure)
