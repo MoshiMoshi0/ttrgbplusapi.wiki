@@ -12,6 +12,13 @@ Returns -> [major, minor, patch]  |  [0xfe] (Failure)
 
 ***
 
+### Save Profile:
+Bytes -> [0x32, 0x53]
+
+Returns -> [0xfc] (Success)  |  [0xfe] (Failure)
+ 
+***
+
 ### Set Fan Speed:
 Bytes -> [0x32, 0x51, fan, 0x01, speed]
 
