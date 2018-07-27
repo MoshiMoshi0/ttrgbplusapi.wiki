@@ -69,6 +69,14 @@ Returns a vector of detected riing plus controllers.
 Returns **firmware_version** struct.
 ***
 
+#### `uint8_t riing::save_profile(hid_device* controller);`
+Saves current rgb and speed settings of each fan to the controller.
+
+Used when the computer is booting.
+
+Returns status byte.
+***
+
 #### `uint8_t riing::internal::riing_init(hid_device* controller);`
 ##### _Internal_
 
