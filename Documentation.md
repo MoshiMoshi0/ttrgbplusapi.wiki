@@ -120,7 +120,7 @@ Returns true on success.
 Returns true on success.
 ***
 
-#### `bool set_rgb_mode(hid_device* controller, uint8_t fan, uint8_t mode_byte, vector<color> led_colors = {});`
+#### `bool riing::rgb::set_rgb_mode(hid_device* controller, uint8_t fan, uint8_t mode_byte, vector<color> led_colors = {});`
 Sets rgb mode.
 
 * **fan** -> range[1, 5]
@@ -130,7 +130,7 @@ Sets rgb mode.
 Returns true on success.
 ***
 
-#### `bool set_rgb_mode_flow(hid_device* controller, uint8_t fan, speed speed);`
+#### `bool riing::rgb::set_rgb_mode_flow(hid_device* controller, uint8_t fan, speed speed);`
 Sets rgb mode to *FLOW*.
 
 * **fan** -> range[1, 5]
@@ -139,7 +139,7 @@ Sets rgb mode to *FLOW*.
 Returns true on success.
 ***
 
-#### `bool set_rgb_mode_spectrum(hid_device* controller, uint8_t fan, speed speed);`
+#### `bool riing::rgb::set_rgb_mode_spectrum(hid_device* controller, uint8_t fan, speed speed);`
 Sets rgb mode to *SPECTRUM*.
 
 * **fan** -> range[1, 5]
@@ -148,7 +148,7 @@ Sets rgb mode to *SPECTRUM*.
 Returns true on success.
 ***
 
-#### `bool set_rgb_mode_ripple(hid_device* controller, uint8_t fan, speed speed, color led_color);`
+#### `bool riing::rgb::set_rgb_mode_ripple(hid_device* controller, uint8_t fan, speed speed, color led_color);`
 Sets rgb mode to *RIPPLE*.
 
 * **fan** -> range[1, 5]
@@ -158,7 +158,7 @@ Sets rgb mode to *RIPPLE*.
 Returns true on success.
 ***
 
-#### `bool set_rgb_mode_blink(hid_device* controller, uint8_t fan, speed speed, vector<color> led_colors);`
+#### `bool riing::rgb::set_rgb_mode_blink(hid_device* controller, uint8_t fan, speed speed, vector<color> led_colors);`
 Sets rgb mode to *BLINK*.
 
 * **fan** -> range[1, 5]
@@ -168,7 +168,7 @@ Sets rgb mode to *BLINK*.
 Returns true on success.
 ***
 
-#### `bool set_rgb_mode_pulse(hid_device* controller, uint8_t fan, speed speed, vector<color> led_colors);`
+#### `bool riing::rgb::set_rgb_mode_pulse(hid_device* controller, uint8_t fan, speed speed, vector<color> led_colors);`
 Sets rgb mode to *PULSE*.
 
 * **fan** -> range[1, 5]
@@ -178,7 +178,7 @@ Sets rgb mode to *PULSE*.
 Returns true on success.
 ***
 
-#### `bool set_rgb_mode_wave(hid_device* controller, uint8_t fan, speed speed, vector<color> led_colors);`
+#### `bool riing::rgb::set_rgb_mode_wave(hid_device* controller, uint8_t fan, speed speed, vector<color> led_colors);`
 Sets rgb mode to *WAVE*.
 
 * **fan** -> range[1, 5]
@@ -188,7 +188,7 @@ Sets rgb mode to *WAVE*.
 Returns true on success.
 ***
 
-#### `bool set_rgb_by_led(hid_device* controller, uint8_t fan, vector<color> led_colors);`
+#### `bool riing::rgb::set_rgb_by_led(hid_device* controller, uint8_t fan, vector<color> led_colors);`
 Sets individual fan led colors.
 
 * **fan** -> range[1, 5]
@@ -198,7 +198,7 @@ Sets individual fan led colors.
 Returns true on success.
 ***
 
-#### `bool set_rgb_full(hid_device* controller, uint8_t fan, color led_color);`
+#### `bool riing::rgb::set_rgb_full(hid_device* controller, uint8_t fan, color led_color);`
 Sets fan leds to single color.
 
 * **fan** -> range[1, 5]
@@ -208,7 +208,7 @@ Sets fan leds to single color.
 Returns true on success.
 ***
 
-#### `bool set_rgb_off(hid_device* controller, uint8_t fan);`
+#### `bool riing::rgb::set_rgb_off(hid_device* controller, uint8_t fan);`
 Sets all leds to off.
 
 * **fan** -> range[1, 5]
