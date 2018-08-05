@@ -120,98 +120,22 @@ Returns true on success.
 Returns true on success.
 ***
 
-#### `bool riing::rgb::set_rgb_mode(hid_device* controller, uint8_t fan, uint8_t mode_byte, vector<color> led_colors = {});`
+#### `bool riing::rgb::set_rgb_mode(hid_device* controller, uint8_t fan, uint8_t mode_byte, color led_color = {});`
+Sets rgb mode.
+
+* **fan** -> range[1, 5]
+* **mode_byte** -> range[0, 25]
+* **led_color** -> color of the selected rgb mode.
+
+Returns true on success.
+***
+
+#### `bool riing::rgb::set_rgb_mode(hid_device* controller, uint8_t fan, uint8_t mode_byte, vector<color> led_colors);`
 Sets rgb mode.
 
 * **fan** -> range[1, 5]
 * **mode_byte** -> range[0, 25]
 * **led_colors** -> vector of **led_color** struct where each color corresponds to a led. Maximum of 12 colors.
-
-Returns true on success.
-***
-
-#### `bool riing::rgb::set_rgb_mode_flow(hid_device* controller, uint8_t fan, speed speed);`
-Sets rgb mode to *FLOW*.
-
-* **fan** -> range[1, 5]
-* **speed** -> *riing::rgb::speed* enum
-
-Returns true on success.
-***
-
-#### `bool riing::rgb::set_rgb_mode_spectrum(hid_device* controller, uint8_t fan, speed speed);`
-Sets rgb mode to *SPECTRUM*.
-
-* **fan** -> range[1, 5]
-* **speed** -> *riing::rgb::speed* enum
-
-Returns true on success.
-***
-
-#### `bool riing::rgb::set_rgb_mode_ripple(hid_device* controller, uint8_t fan, speed speed, color led_color);`
-Sets rgb mode to *RIPPLE*.
-
-* **fan** -> range[1, 5]
-* **speed** -> *riing::rgb::speed* enum
-* **led_color** -> Color of ripple effect.
-
-Returns true on success.
-***
-
-#### `bool riing::rgb::set_rgb_mode_blink(hid_device* controller, uint8_t fan, speed speed, vector<color> led_colors);`
-Sets rgb mode to *BLINK*.
-
-* **fan** -> range[1, 5]
-* **speed** -> *riing::rgb::speed* enum
-* **led_colors** -> vector of **led_color** struct where each color corresponds to a led. Maximum of 12 colors.
-
-Returns true on success.
-***
-
-#### `bool riing::rgb::set_rgb_mode_pulse(hid_device* controller, uint8_t fan, speed speed, vector<color> led_colors);`
-Sets rgb mode to *PULSE*.
-
-* **fan** -> range[1, 5]
-* **speed** -> *riing::rgb::speed* enum
-* **led_colors** -> vector of **led_color** struct where each color corresponds to a led. Maximum of 12 colors.
-
-Returns true on success.
-***
-
-#### `bool riing::rgb::set_rgb_mode_wave(hid_device* controller, uint8_t fan, speed speed, vector<color> led_colors);`
-Sets rgb mode to *WAVE*.
-
-* **fan** -> range[1, 5]
-* **speed** -> *riing::rgb::speed* enum
-* **led_colors** -> vector of **led_color** struct where each color corresponds to a led. Maximum of 12 colors.
-
-Returns true on success.
-***
-
-#### `bool riing::rgb::set_rgb_by_led(hid_device* controller, uint8_t fan, vector<color> led_colors);`
-Sets individual fan led colors.
-
-* **fan** -> range[1, 5]
-* **speed** -> *riing::rgb::speed* enum
-* **led_colors** -> vector of **led_color** struct where each color corresponds to a led. Maximum of 12 colors.
-
-Returns true on success.
-***
-
-#### `bool riing::rgb::set_rgb_full(hid_device* controller, uint8_t fan, color led_color);`
-Sets fan leds to single color.
-
-* **fan** -> range[1, 5]
-* **speed** -> *riing::rgb::speed* enum
-* **color** -> desired color
-
-Returns true on success.
-***
-
-#### `bool riing::rgb::set_rgb_off(hid_device* controller, uint8_t fan);`
-Sets all leds to off.
-
-* **fan** -> range[1, 5]
 
 Returns true on success.
 ***
