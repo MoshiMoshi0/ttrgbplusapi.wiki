@@ -47,17 +47,17 @@ struct riing::firmware_version {
 ```
 ***
 ```c++
-struct riing::fan::fan_data { 
+struct riing::device::device_data { 
     uint8_t id; 
     uint8_t unknown; 
     uint8_t speed; 
     uint16_t rpm; 
 };
 ```
-* **id** -> fan id
+* **id** -> port id
 * **unknown** -> always 0xff?
 * **speed** -> range[0, 100]
-* **rpm** -> fan rpm
+* **rpm** -> rpm
 
 
 ## Functions
@@ -70,7 +70,7 @@ Returns **firmware_version** struct.
 ***
 
 #### `bool riing::save_profile(hid_device* controller);`
-Saves current rgb and speed settings of each fan to the controller.
+Saves current rgb and speed settings of each device to the controller.
 
 Used when the computer is booting.
 
@@ -98,42 +98,42 @@ Write **bytes** to the controller.
 Read 64 bytes from the controller.
 ***
 
-#### `fan_data riing::fan::get_fan_data(hid_device* controller, uint8_t fan); `
-Returns **fan_data** struct.
+#### `device_data riing::device::get_data(hid_device* controller, uint8_t port); `
+Returns **device_data** struct.
 ***
 
-#### `bool riing::fan::set_fan_speed(hid_device* controller, uint8_t fan, uint8_t speed);`
-Sets fan speed. If speed is 0, stops fan from spinning.
+#### `bool riing::device::set_speed(hid_device* controller, uint8_t port, uint8_t speed);`
+Sets device speed.
 
-* **fan** -> range[1, 5]
+* **port** -> port id on controller
 * **speed** -> range[0, 100]
 
 Returns true on success.
 ***
 
-#### `bool riing::fan::set_fan_pwm(hid_device* controller, uint8_t fan, uint8_t pwm);`
+#### `bool riing::device::set_pwm(hid_device* controller, uint8_t port, uint8_t pwm);`
 ##### Unknown effect.
 
-* **fan** -> range[1, 5]
+* **port** -> port id on controller
 * **pwm** -> range[0, 10]
 
 Returns true on success.
 ***
 
-#### `bool riing::rgb::set_rgb_mode(hid_device* controller, uint8_t fan, uint8_t mode_byte, color led_color = {});`
+#### `bool riing::device::set_rgb(hid_device* controller, uint8_t port, uint8_t mode_byte, color led_color = {});`
 Sets rgb mode.
 
-* **fan** -> range[1, 5]
+* **port** -> port id on controller
 * **mode_byte** -> range[0, 25]
 * **led_color** -> color of the selected rgb mode.
 
 Returns true on success.
 ***
 
-#### `bool riing::rgb::set_rgb_mode(hid_device* controller, uint8_t fan, uint8_t mode_byte, vector<color> led_colors);`
+#### `bool riing::device::set_rgb(hid_device* controller, uint8_t port, uint8_t mode_byte, vector<color> led_colors);`
 Sets rgb mode.
 
-* **fan** -> range[1, 5]
+* **port** -> port id on controller
 * **mode_byte** -> range[0, 25]
 * **led_colors** -> vector of **led_color** struct where each color corresponds to a led. LED count depends on the device.
 
