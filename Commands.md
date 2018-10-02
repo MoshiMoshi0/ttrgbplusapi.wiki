@@ -70,8 +70,10 @@ Bytes -> [0x32, 0x52, fan, mode, \<color\>]
      RIPPLE   = [g, r, b]
      FULL     = [g, r, b]
 
-     BLINK    = [g, r, b] x12
-     PULSE    = [g, r, b] x12
-     WAVE     = [g, r, b] x12
-     BY_LED   = [g, r, b] x12
+     BLINK    = [g, r, b] x A
+     PULSE    = [g, r, b] x A
+     WAVE     = [g, r, b] x A
+     BY_LED   = [g, r, b] x A
+     
+     where A is number of LEDs on the device
 Returns -> [0xfc] (Success)  |  [0xfe] (Failure)
