@@ -55,7 +55,7 @@ struct riing::fan::fan_data {
 };
 ```
 * **id** -> fan id
-* **unknown** -> always 0xFF
+* **unknown** -> always 0xff?
 * **speed** -> range[0, 100]
 * **rpm** -> fan rpm
 
@@ -135,7 +135,7 @@ Sets rgb mode.
 
 * **fan** -> range[1, 5]
 * **mode_byte** -> range[0, 25]
-* **led_colors** -> vector of **led_color** struct where each color corresponds to a led. Maximum of 12 colors.
+* **led_colors** -> vector of **led_color** struct where each color corresponds to a led. LED count depends on the device.
 
 Returns true on success.
 ***
